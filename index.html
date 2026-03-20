@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたに最適なマネー戦略診断 | マネーコンパス</title>
+<meta name="description" content="たった5つの質問であなたにピッタリの資産形成プランがわかる！投資・クレジットカード・保険など、最適な金融サービスを無料診断。">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+  /* ===== ALL STYLES SCOPED UNDER #mc-shindan ===== */
+  #mc-shindan {
+    --mc-primary: #2563eb;
+    --mc-primary-dark: #1d4ed8;
+    --mc-primary-light: #eff6ff;
+    --mc-accent: #f97316;
+    --mc-accent-dark: #ea580c;
+    --mc-accent-light: #fff7ed;
+    --mc-success: #16a34a;
+    --mc-bg: #f0f4f8;
+    --mc-text: #1e293b;
+    --mc-text-light: #64748b;
+    --mc-white: #ffffff;
+    --mc-border: #e2e8f0;
+    --mc-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    --mc-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+    --mc-radius: 20px;
+    --mc-radius-sm: 12px;
+
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background: var(--mc-bg) !important;
+    color: var(--mc-text) !important;
+    line-height: 1.7 !important;
+    -webkit-font-smoothing: antialiased;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #mc-shindan *, #mc-shindan *::before, #mc-shindan *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box !important;
+  }
+
+  #mc-shindan .mc-container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ===== SCREEN CONTROL (CRITICAL - !important to override WP) ===== */
+  #mc-shindan .mc-screen {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+  }
+  #mc-shindan .mc-screen.mc-active {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+  }
+
+  /* ===== HEADER ===== */
+  #mc-shindan .mc-header {
+    background: linear-gradient(135deg, #1e40af, var(--mc-primary)) !important;
+    padding: 16px 0 !important;
+    text-align: center !important;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.2);
+  }
+  #mc-shindan .mc-header .mc-logo {
+    color: var(--mc-white) !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em;
+    text-decoration: none !important;
+  }
+  #mc-shindan .mc-header .mc-logo span {
+    color: #fbbf24 !important;
+  }
+
+  /* ===== START SCREEN ===== */
+  #mc-shindan .mc-hero {
+    padding: 48px 0 40px;
+    text-align: center;
+  }
+  #mc-shindan .mc-hero-visual {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 28px;
+    background: linear-gradient(145deg, #dbeafe, #eff6ff);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    box-shadow: 0 8px 32px rgba(37, 99, 235, 0.12), inset 0 -4px 12px rgba(37, 99, 235, 0.06);
+    position: relative;
+  }
+  #mc-shindan .mc-hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(251, 191, 36, 0.2);
+  }
+  #mc-shindan .mc-hero h1 {
+    font-size: 26px !important;
+    font-weight: 900 !important;
+    line-height: 1.5 !important;
+    margin-bottom: 16px !important;
+    color: var(--mc-text) !important;
+    letter-spacing: -0.01em;
+  }
+  #mc-shindan .mc-hero h1 em {
+    font-style: normal !important;
+    background: linear-gradient(135deg, var(--mc-primary), #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  #mc-shindan .mc-hero > p {
+    font-size: 15px !important;
+    color: var(--mc-text-light) !important;
+    max-width: 480px;
+    margin: 0 auto 36px !important;
+    line-height: 1.8 !important;
+  }
+
+  #mc-shindan .mc-btn-start {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background: linear-gradient(135deg, var(--mc-accent), var(--mc-accent-dark)) !important;
+    color: var(--mc-white) !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    padding: 18px 52px !important;
+    border: none !important;
+    border-radius: 100px !important;
+    cursor: pointer !important;
+    box-shadow: 0 6px 24px rgba(249, 115, 22, 0.35) !important;
+    transition: all 0.3s ease !important;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.02em;
+    line-height: 1 !important;
+  }
+  #mc-shindan .mc-btn-start:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 36px rgba(249, 115, 22, 0.45) !important;
+  }
+  #mc-shindan .mc-btn-start::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    animation: mc-shimmer 2.5s infinite;
+  }
+  @keyframes mc-shimmer { to { left: 100%; } }
+
+  #mc-shindan .mc-trust-points {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 28px;
+    font-size: 13px !important;
+    color: var(--mc-text-light) !important;
+  }
+  #mc-shindan .mc-trust-points span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--mc-white);
+    padding: 6px 14px;
+    border-radius: 100px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    font-weight: 500;
+  }
+
+  /* ===== QUESTION SCREEN ===== */
+  #mc-shindan .mc-question-screen { padding: 28px 0 48px; }
+
+  #mc-shindan .mc-progress-wrap {
+    margin-bottom: 28px;
+  }
+  #mc-shindan .mc-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: var(--mc-primary) !important;
+    margin-bottom: 10px;
+  }
+  #mc-shindan .mc-progress-bar {
+    height: 8px;
+    background: #dbeafe;
+    border-radius: 100px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+  }
+  #mc-shindan .mc-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--mc-primary), #7c3aed, var(--mc-accent));
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  #mc-shindan .mc-question-card {
+    background: var(--mc-white);
+    border-radius: var(--mc-radius);
+    padding: 36px 28px;
+    box-shadow: var(--mc-shadow);
+    animation: mc-fadeSlideIn 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  @keyframes mc-fadeSlideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #mc-shindan .mc-question-card h2 {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    margin-bottom: 8px !important;
+    line-height: 1.5 !important;
+    color: var(--mc-text) !important;
+  }
+  #mc-shindan .mc-question-card .mc-q-sub {
+    font-size: 13px !important;
+    color: var(--mc-text-light) !important;
+    margin-bottom: 24px !important;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--mc-border);
+  }
+
+  #mc-shindan .mc-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #mc-shindan .mc-option-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    background: var(--mc-white) !important;
+    border: 2px solid var(--mc-border) !important;
+    border-radius: var(--mc-radius-sm) !important;
+    padding: 16px 20px !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: var(--mc-text) !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    text-align: left !important;
+    width: 100% !important;
+    line-height: 1.5 !important;
+    font-family: 'Noto Sans JP', sans-serif !important;
+  }
+  #mc-shindan .mc-option-btn:hover {
+    border-color: var(--mc-primary) !important;
+    background: var(--mc-primary-light) !important;
+    transform: translateX(4px);
+    box-shadow: 0 2px 12px rgba(37, 99, 235, 0.1);
+  }
+  #mc-shindan .mc-option-btn:active {
+    transform: scale(0.98);
+  }
+  #mc-shindan .mc-option-btn .mc-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #f0f4ff, #dbeafe);
+    border-radius: var(--mc-radius-sm);
+  }
+
+  /* ===== LOADING SCREEN ===== */
+  #mc-shindan .mc-loading-screen {
+    padding: 100px 0;
+    text-align: center;
+  }
+  #mc-shindan .mc-loading-anim {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+  #mc-shindan .mc-loading-anim .mc-circle {
+    width: 80px;
+    height: 80px;
+    border: 4px solid #dbeafe;
+    border-top-color: var(--mc-primary);
+    border-right-color: #7c3aed;
+    border-radius: 50%;
+    animation: mc-spin 0.9s linear infinite;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  #mc-shindan .mc-loading-anim .mc-inner-circle {
+    width: 56px;
+    height: 56px;
+    border: 3px solid #ede9fe;
+    border-bottom-color: var(--mc-accent);
+    border-radius: 50%;
+    animation: mc-spin 0.7s linear infinite reverse;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+  }
+  @keyframes mc-spin { to { transform: rotate(360deg); } }
+
+  #mc-shindan .mc-loading-screen p {
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    color: var(--mc-text) !important;
+  }
+  #mc-shindan .mc-loading-screen .mc-loading-sub {
+    font-size: 13px !important;
+    color: var(--mc-text-light) !important;
+    margin-top: 8px !important;
+    font-weight: 400 !important;
+  }
+
+  /* ===== RESULT SCREEN ===== */
+  #mc-shindan .mc-result-screen { padding: 28px 0 60px; }
+
+  #mc-shindan .mc-result-header {
+    text-align: center;
+    margin-bottom: 28px;
+    padding: 24px 0;
+  }
+  #mc-shindan .mc-result-header .mc-label {
+    font-size: 13px !important;
+    color: var(--mc-text-light) !important;
+    font-weight: 500 !important;
+    margin-bottom: 8px !important;
+  }
+  #mc-shindan .mc-result-header h2 {
+    font-size: 24px !important;
+    font-weight: 900 !important;
+    color: var(--mc-primary) !important;
+  }
+
+  #mc-shindan .mc-result-card {
+    background: var(--mc-white);
+    border-radius: var(--mc-radius);
+    padding: 32px 28px;
+    box-shadow: var(--mc-shadow);
+    margin-bottom: 20px;
+    animation: mc-fadeSlideIn 0.5s ease;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  #mc-shindan .mc-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--mc-primary), #7c3aed);
+    color: var(--mc-white) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 8px 22px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  }
+  #mc-shindan .mc-type-badge .mc-type-icon { font-size: 18px; }
+
+  #mc-shindan .mc-result-card h3 {
+    font-size: 22px !important;
+    font-weight: 900 !important;
+    margin-bottom: 8px !important;
+    line-height: 1.5 !important;
+    color: var(--mc-text) !important;
+  }
+  #mc-shindan .mc-result-card .mc-subtitle {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: var(--mc-primary) !important;
+    margin-bottom: 16px !important;
+  }
+  #mc-shindan .mc-result-card .mc-desc {
+    font-size: 14px !important;
+    color: var(--mc-text-light) !important;
+    margin-bottom: 24px !important;
+    line-height: 1.9 !important;
+  }
+
+  #mc-shindan .mc-score-section {
+    background: linear-gradient(145deg, #eff6ff, #f5f3ff);
+    border-radius: var(--mc-radius-sm);
+    padding: 24px;
+    margin-bottom: 0;
+    border: 1px solid rgba(37, 99, 235, 0.08);
+  }
+  #mc-shindan .mc-score-title {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: var(--mc-primary) !important;
+    margin-bottom: 16px !important;
+  }
+  #mc-shindan .mc-score-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #mc-shindan .mc-score-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #mc-shindan .mc-score-label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    width: 88px;
+    flex-shrink: 0;
+    color: var(--mc-text) !important;
+  }
+  #mc-shindan .mc-score-track {
+    flex: 1;
+    height: 10px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 100px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+  }
+  #mc-shindan .mc-score-value {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  #mc-shindan .mc-recommend-section { margin-top: 0; }
+  #mc-shindan .mc-recommend-section h4 {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    margin-bottom: 20px !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--mc-text) !important;
+  }
+
+  #mc-shindan .mc-recommend-item {
+    background: var(--mc-bg);
+    border-radius: var(--mc-radius-sm);
+    padding: 24px;
+    margin-bottom: 16px;
+    border: 1px solid var(--mc-border);
+    transition: box-shadow 0.2s;
+  }
+  #mc-shindan .mc-recommend-item:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+  #mc-shindan .mc-recommend-item .mc-rec-category {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: var(--mc-primary) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px !important;
+    display: inline-block;
+    background: var(--mc-primary-light);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  #mc-shindan .mc-recommend-item h5 {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    margin-bottom: 8px !important;
+    color: var(--mc-text) !important;
+  }
+  #mc-shindan .mc-recommend-item p {
+    font-size: 13px !important;
+    color: var(--mc-text-light) !important;
+    margin-bottom: 16px !important;
+    line-height: 1.8 !important;
+  }
+
+  #mc-shindan .mc-btn-cta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    background: linear-gradient(135deg, var(--mc-accent), var(--mc-accent-dark)) !important;
+    color: var(--mc-white) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    padding: 15px 24px !important;
+    border: none !important;
+    border-radius: var(--mc-radius-sm) !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 16px rgba(249,115,22,0.3) !important;
+    font-family: 'Noto Sans JP', sans-serif !important;
+    line-height: 1 !important;
+  }
+  #mc-shindan .mc-btn-cta:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 24px rgba(249,115,22,0.4) !important;
+  }
+
+  #mc-shindan .mc-btn-secondary-cta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    background: var(--mc-white) !important;
+    color: var(--mc-primary) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 14px 24px !important;
+    border: 2px solid var(--mc-primary) !important;
+    border-radius: var(--mc-radius-sm) !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    margin-top: 10px !important;
+    font-family: 'Noto Sans JP', sans-serif !important;
+  }
+  #mc-shindan .mc-btn-secondary-cta:hover {
+    background: var(--mc-primary-light) !important;
+  }
+
+  #mc-shindan .mc-share-section {
+    text-align: center;
+    padding: 28px;
+    background: var(--mc-white);
+    border-radius: var(--mc-radius);
+    box-shadow: var(--mc-shadow);
+    margin-bottom: 20px;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  #mc-shindan .mc-share-section > p {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    margin-bottom: 16px !important;
+    color: var(--mc-text) !important;
+  }
+  #mc-shindan .mc-share-btns {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+  }
+  #mc-shindan .mc-share-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 20px;
+    cursor: pointer !important;
+    transition: transform 0.2s !important;
+    border: none !important;
+    color: var(--mc-white) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  #mc-shindan .mc-share-btn:hover { transform: scale(1.1) !important; }
+  #mc-shindan .mc-share-btn.mc-x { background: #000 !important; }
+  #mc-shindan .mc-share-btn.mc-line { background: #06c755 !important; }
+  #mc-shindan .mc-share-btn.mc-copy { background: #64748b !important; font-size: 16px; }
+
+  #mc-shindan .mc-btn-restart {
+    display: block !important;
+    margin: 24px auto 0 !important;
+    background: none !important;
+    border: none !important;
+    color: var(--mc-text-light) !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    text-decoration: underline !important;
+    padding: 10px 20px !important;
+    font-family: 'Noto Sans JP', sans-serif !important;
+  }
+  #mc-shindan .mc-btn-restart:hover { color: var(--mc-text) !important; }
+
+  /* ===== FOOTER ===== */
+  #mc-shindan .mc-footer {
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 12px !important;
+    color: var(--mc-text-light) !important;
+    border-top: 1px solid var(--mc-border);
+    margin-top: 20px;
+  }
+  #mc-shindan .mc-footer a {
+    color: var(--mc-primary) !important;
+    text-decoration: none !important;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    #mc-shindan .mc-hero h1 { font-size: 22px !important; }
+    #mc-shindan .mc-hero-visual { width: 130px; height: 130px; font-size: 56px; }
+    #mc-shindan .mc-btn-start { font-size: 16px !important; padding: 16px 36px !important; }
+    #mc-shindan .mc-trust-points { gap: 8px; flex-wrap: wrap; }
+    #mc-shindan .mc-trust-points span { font-size: 12px !important; padding: 5px 10px; }
+    #mc-shindan .mc-question-card { padding: 28px 20px; }
+    #mc-shindan .mc-result-card { padding: 28px 20px; }
+    #mc-shindan .mc-recommend-item { padding: 20px; }
+  }
+
+  /* Toast notification */
+  #mc-shindan .mc-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--mc-text);
+    color: var(--mc-white) !important;
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 9999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  #mc-shindan .mc-toast.mc-show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div id="mc-shindan">
+
+<!-- HEADER -->
+<header class="mc-header">
+  <div class="mc-container">
+    <a href="https://money-compass.net" class="mc-logo"><span>Money</span>Compass</a>
+  </div>
+</header>
+
+<!-- ===== START SCREEN ===== -->
+<div id="mc-screen-start" class="mc-screen mc-active">
+  <div class="mc-container mc-hero">
+    <div class="mc-hero-visual">&#128176;</div>
+    <span class="mc-hero-badge">&#9889; 無料・1分で完了</span>
+    <h1><em>あなたに最適な<br>マネー戦略</em>を診断</h1>
+    <p>「何から始めればいいかわからない…」そんなあなたに。<br>5つの質問に答えるだけで、ピッタリの資産形成プランと具体的な第一歩がわかります。</p>
+    <button class="mc-btn-start" onclick="mcStartDiagnosis()">
+      無料で診断スタート &#10132;
+    </button>
+    <div class="mc-trust-points">
+      <span>&#9989; 登録不要</span>
+      <span>&#128337; 約1分</span>
+      <span>&#128274; 匿名OK</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUESTION SCREEN ===== -->
+<div id="mc-screen-question" class="mc-screen">
+  <div class="mc-container mc-question-screen">
+    <div class="mc-progress-wrap">
+      <div class="mc-progress-label">
+        <span id="mc-progress-text">Q1 / 5</span>
+        <span id="mc-progress-pct">20%</span>
+      </div>
+      <div class="mc-progress-bar">
+        <div class="mc-progress-fill" id="mc-progress-fill" style="width: 20%"></div>
+      </div>
+    </div>
+    <div id="mc-question-area"></div>
+  </div>
+</div>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div id="mc-screen-loading" class="mc-screen">
+  <div class="mc-container mc-loading-screen">
+    <div class="mc-loading-anim">
+      <div class="mc-circle"></div>
+      <div class="mc-inner-circle"></div>
+    </div>
+    <p>あなたの回答を分析中...</p>
+    <p class="mc-loading-sub">最適なマネー戦略を組み立てています</p>
+  </div>
+</div>
+
+<!-- ===== RESULT SCREEN ===== -->
+<div id="mc-screen-result" class="mc-screen">
+  <div class="mc-container mc-result-screen" id="mc-result-area"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="mc-footer">
+  <div class="mc-container">
+    <p>&#169; 2026 <a href="https://money-compass.net">マネーコンパス</a> | 当サイトはアフィリエイトプログラムに参加しています（PR）</p>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="mc-toast" class="mc-toast"></div>
+
+</div><!-- /#mc-shindan -->
+
+<script>
+// ===== DATA =====
+const MC_QUESTIONS = [
+  {
+    id: 'concern',
+    title: '今、一番気になっている「お金の悩み」は？',
+    sub: '最も近いものをひとつ選んでください',
+    options: [
+      { icon: '&#128200;', text: '将来に向けてお金を増やしたい', value: 'grow' },
+      { icon: '&#128179;', text: '毎日の出費をもっとお得にしたい', value: 'save' },
+      { icon: '&#128170;', text: '副業・投資で積極的に稼ぎたい', value: 'earn' },
+      { icon: '&#128737;', text: '万が一に備えて安心したい', value: 'protect' }
+    ]
+  },
+  {
+    id: 'experience',
+    title: '投資や資産運用の経験はありますか？',
+    sub: '現在のご状況に近いものをお選びください',
+    options: [
+      { icon: '&#127793;', text: 'まったくの初心者', value: 'none' },
+      { icon: '&#127807;', text: '預金・貯金はしているが投資はまだ', value: 'saving' },
+      { icon: '&#127795;', text: 'NISAや投資信託を少し始めた', value: 'beginner' },
+      { icon: '&#127796;', text: '株・FX・暗号資産など積極的に運用中', value: 'active' }
+    ]
+  },
+  {
+    id: 'budget',
+    title: '毎月、資産形成に使える金額はどのくらい？',
+    sub: '無理のない範囲でお考えください',
+    options: [
+      { icon: '&#128176;', text: '5,000円未満', value: 'micro' },
+      { icon: '&#128177;', text: '5,000円〜2万円', value: 'small' },
+      { icon: '&#128178;', text: '2万円〜5万円', value: 'medium' },
+      { icon: '&#129297;', text: '5万円以上', value: 'large' }
+    ]
+  },
+  {
+    id: 'risk',
+    title: 'リスクについてどう思いますか？',
+    sub: 'あなたの気持ちに近いものをお選びください',
+    options: [
+      { icon: '&#128528;', text: '元本割れは絶対にイヤ', value: 'safe' },
+      { icon: '&#128522;', text: '少しのリスクなら許容できる', value: 'low' },
+      { icon: '&#128526;', text: 'リターンのためならある程度のリスクはOK', value: 'mid' },
+      { icon: '&#128293;', text: 'ハイリスク・ハイリターン上等！', value: 'high' }
+    ]
+  },
+  {
+    id: 'priority',
+    title: '最も重視するポイントは？',
+    sub: '金融サービスを選ぶとき、何が大事ですか',
+    options: [
+      { icon: '&#9201;', text: '手間なく簡単に始められること', value: 'easy' },
+      { icon: '&#128184;', text: 'ポイント還元や手数料の安さ', value: 'cost' },
+      { icon: '&#128640;', text: '大きなリターンが期待できること', value: 'return' },
+      { icon: '&#128588;', text: '安心感・信頼性があること', value: 'trust' }
+    ]
+  }
+];
+
+// ===== RESULT TYPES =====
+const MC_RESULTS = {
+  nisa_start: {
+    icon: '&#127793;',
+    badge: 'タイプA',
+    title: 'コツコツ資産形成タイプ',
+    subtitle: '新NISAで着実にお金を育てよう！',
+    desc: 'あなたは堅実さと将来への備えを大切にするタイプ。リスクを抑えつつ確実に資産を増やしていく「新NISA×つみたて投資」が最適です。月々少額からスタートでき、運用益が非課税になるのが最大のメリット。まずは証券口座を開設して、第一歩を踏み出しましょう！',
+    scores: {
+      '安定性': { pct: 90, color: '#2563eb' },
+      '手軽さ': { pct: 85, color: '#16a34a' },
+      'リターン': { pct: 55, color: '#f97316' },
+      '知識レベル': { pct: 30, color: '#8b5cf6' }
+    },
+    recommends: [
+      {
+        category: '証券・NISA',
+        title: 'ネット証券おすすめランキングTOP5',
+        desc: 'SBI証券・楽天証券など、新NISA対応のネット証券を徹底比較。手数料・取扱銘柄・使いやすさで選ぶベスト5をご紹介。',
+        url: 'https://money-compass.net/net-securities-ranking/',
+        cta: 'おすすめ証券口座を見る'
+      },
+      {
+        category: '投資ガイド',
+        title: '新NISAの始め方完全ガイド',
+        desc: '2024年スタートの新NISA制度をゼロからわかりやすく解説。つみたて投資枠と成長投資枠の違いもバッチリ。',
+        url: 'https://money-compass.net/nisa-guide-beginners/',
+        cta: '新NISAを詳しく見る'
+      },
+      {
+        category: 'おすすめ銘柄',
+        title: '新NISAつみたて投資枠おすすめ銘柄10選',
+        desc: '初心者でも安心の低コスト・インデックスファンドを厳選。積立設定のやり方も解説しています。',
+        url: 'https://money-compass.net/nisa-tsumitate-recommended-funds/',
+        cta: 'おすすめ銘柄をチェック'
+      }
+    ]
+  },
+  card_optimizer: {
+    icon: '&#128179;',
+    badge: 'タイプB',
+    title: 'スマート節約タイプ',
+    subtitle: 'クレジットカードで毎日をお得に！',
+    desc: 'あなたは日々の支出を賢く管理できるポテンシャルの持ち主。クレジットカードのポイント還元を活用すれば、年間数万円の節約効果が得られます。まずは高還元カードに切り替えて、「使うだけで貯まる」仕組みを作りましょう！',
+    scores: {
+      '節約効果': { pct: 95, color: '#16a34a' },
+      '手軽さ': { pct: 90, color: '#2563eb' },
+      'リターン': { pct: 40, color: '#f97316' },
+      'リスク': { pct: 5, color: '#ef4444' }
+    },
+    recommends: [
+      {
+        category: 'クレジットカード',
+        title: 'クレジットカードおすすめ5選',
+        desc: '年会費無料で高還元率のカードを厳選比較。三井住友カード(NL)やJCB CARD Wなど、目的別に最適な1枚が見つかります。',
+        url: 'https://money-compass.net/credit-card-ranking/',
+        cta: 'おすすめカードを見る'
+      },
+      {
+        category: 'カード選び',
+        title: '審査が通りやすいクレジットカード7選',
+        desc: '初めてのカード選びでも安心。審査のポイントと、通りやすいカードをわかりやすくまとめました。',
+        url: 'https://money-compass.net/credit-card-easy-approval/',
+        cta: '審査に通りやすいカードを見る'
+      }
+    ]
+  },
+  active_trader: {
+    icon: '&#128293;',
+    badge: 'タイプC',
+    title: 'アクティブ投資家タイプ',
+    subtitle: 'FX・暗号資産で積極リターンを狙え！',
+    desc: 'あなたはリスクを恐れず、大きなリターンを目指す行動派。FXや暗号資産は、短期間で資産を大きく伸ばせる可能性があります。ただし知識武装は必須。まずは信頼できる口座を選び、デモトレードや少額からスタートするのがおすすめです。',
+    scores: {
+      'リターン': { pct: 95, color: '#f97316' },
+      '積極性': { pct: 90, color: '#ef4444' },
+      'リスク': { pct: 85, color: '#8b5cf6' },
+      '安定性': { pct: 25, color: '#2563eb' }
+    },
+    recommends: [
+      {
+        category: 'FX・為替',
+        title: 'FXおすすめ口座ランキングTOP5',
+        desc: 'DMM FX・GMOクリック証券など、スプレッドと使いやすさで選ぶFX口座ベスト5。初心者向けのデモ口座情報も。',
+        url: 'https://money-compass.net/fx-account-ranking/',
+        cta: 'FX口座ランキングを見る'
+      },
+      {
+        category: '仮想通貨',
+        title: '仮想通貨取引所おすすめランキング',
+        desc: 'Coincheck・bitFlyerなど人気の暗号資産取引所を比較。手数料・セキュリティ・取扱通貨で選ぶポイントを解説。',
+        url: 'https://money-compass.net/crypto-exchange-ranking/',
+        cta: '暗号資産取引所を見る'
+      },
+      {
+        category: 'FX入門',
+        title: 'FX初心者向け始め方ガイド',
+        desc: 'FXの基本的な仕組みから、少額での始め方、リスク管理まで。初心者が知るべき全知識をまとめました。',
+        url: 'https://money-compass.net/fx-beginners-guide/',
+        cta: 'FX入門ガイドを読む'
+      }
+    ]
+  },
+  insurance_guard: {
+    icon: '&#128737;',
+    badge: 'タイプD',
+    title: '守りの資産防衛タイプ',
+    subtitle: '保険で「もしも」に万全の備えを！',
+    desc: 'あなたは堅実で、家族や自分の将来を大切にする安心志向タイプ。生命保険や自動車保険の見直しで、必要な保障を確保しつつムダな出費をカットできます。まずは一括見積もりで、今の保険料が適正かチェックしてみましょう。',
+    scores: {
+      '安心度': { pct: 95, color: '#2563eb' },
+      '安定性': { pct: 90, color: '#16a34a' },
+      '節約効果': { pct: 65, color: '#f97316' },
+      'リスク': { pct: 5, color: '#ef4444' }
+    },
+    recommends: [
+      {
+        category: '保険',
+        title: '生命保険おすすめランキング',
+        desc: 'ライフステージ別に最適な生命保険を比較。保障内容・保険料・口コミで選ぶポイントをプロが解説。',
+        url: 'https://money-compass.net/life-insurance-ranking/',
+        cta: '生命保険ランキングを見る'
+      },
+      {
+        category: '自動車保険',
+        title: '自動車保険おすすめランキング',
+        desc: 'ネット型と代理店型を徹底比較。一括見積もりで年間数万円の節約も可能。SBI損保・ソニー損保など人気社を解説。',
+        url: 'https://money-compass.net/car-insurance-ranking/',
+        cta: '自動車保険を比較する'
+      }
+    ]
+  },
+  balanced_planner: {
+    icon: '&#127919;',
+    badge: 'タイプE',
+    title: 'バランス型マネープランナー',
+    subtitle: '攻めと守りを両立する理想のスタイル！',
+    desc: 'あなたは攻守のバランスに優れた万能タイプ。NISAで長期投資をしつつ、クレカのポイント還元で日常もお得にする「二刀流」がベスト。まずは証券口座＋高還元カードのセットで資産形成の基盤を作りましょう！',
+    scores: {
+      'バランス': { pct: 95, color: '#8b5cf6' },
+      '安定性': { pct: 75, color: '#2563eb' },
+      'リターン': { pct: 70, color: '#f97316' },
+      '節約効果': { pct: 70, color: '#16a34a' }
+    },
+    recommends: [
+      {
+        category: '証券・NISA',
+        title: 'ネット証券おすすめランキングTOP5',
+        desc: 'クレカ積立でポイントも貯まるSBI証券・楽天証券が特におすすめ。投資とポイ活を同時に実現！',
+        url: 'https://money-compass.net/net-securities-ranking/',
+        cta: '証券口座を比較する'
+      },
+      {
+        category: 'クレジットカード',
+        title: 'クレジットカードおすすめ5選',
+        desc: '証券口座との相性が良い高還元カードを厳選。クレカ積立で最大5%還元のカードも紹介しています。',
+        url: 'https://money-compass.net/credit-card-ranking/',
+        cta: 'おすすめカードを見る'
+      },
+      {
+        category: '投資ガイド',
+        title: '新NISAの始め方完全ガイド',
+        desc: '非課税投資の仕組みを徹底解説。つみたて枠と成長投資枠の使い分け方もわかります。',
+        url: 'https://money-compass.net/nisa-guide-beginners/',
+        cta: '新NISA入門を読む'
+      }
+    ]
+  },
+  fx_starter: {
+    icon: '&#128640;',
+    badge: 'タイプF',
+    title: '副業チャレンジャータイプ',
+    subtitle: 'FXで新しい収入源を作ろう！',
+    desc: 'あなたは現状に満足せず、新たな収入の柱を築きたいチャレンジ精神の持ち主。FXは少額から始められ、24時間取引可能なので副業にぴったり。まずはデモ口座で練習してから、少額リアルトレードに進むのが成功の鍵です。',
+    scores: {
+      '成長性': { pct: 90, color: '#f97316' },
+      'チャレンジ精神': { pct: 85, color: '#ef4444' },
+      '手軽さ': { pct: 60, color: '#16a34a' },
+      '安定性': { pct: 40, color: '#2563eb' }
+    },
+    recommends: [
+      {
+        category: 'FX・為替',
+        title: 'FXおすすめ口座ランキングTOP5',
+        desc: 'DMM FXなら口座開設で最大40,000円キャッシュバック。業界最狭水準のスプレッドで副業トレーダーに人気。',
+        url: 'https://money-compass.net/fx-account-ranking/',
+        cta: 'FX口座を比較する'
+      },
+      {
+        category: 'FX入門',
+        title: 'FX初心者向け始め方ガイド',
+        desc: 'いくらあれば始められる？レバレッジって危険？初心者の疑問をすべて解消する完全ガイド。',
+        url: 'https://money-compass.net/fx-beginners-guide/',
+        cta: '始め方ガイドを読む'
+      }
+    ]
+  }
+};
+
+// ===== STATE =====
+let mcCurrentQ = 0;
+let mcAnswers = {};
+
+// ===== FUNCTIONS =====
+function mcShowScreen(id) {
+  document.querySelectorAll('#mc-shindan .mc-screen').forEach(function(s) {
+    s.classList.remove('mc-active');
+  });
+  document.getElementById('mc-screen-' + id).classList.add('mc-active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function mcStartDiagnosis() {
+  mcCurrentQ = 0;
+  mcAnswers = {};
+  mcShowScreen('question');
+  mcRenderQuestion();
+}
+
+function mcRenderQuestion() {
+  var q = MC_QUESTIONS[mcCurrentQ];
+  var pct = ((mcCurrentQ + 1) / MC_QUESTIONS.length * 100);
+  document.getElementById('mc-progress-text').textContent = 'Q' + (mcCurrentQ + 1) + ' / ' + MC_QUESTIONS.length;
+  document.getElementById('mc-progress-pct').textContent = Math.round(pct) + '%';
+  document.getElementById('mc-progress-fill').style.width = pct + '%';
+
+  var area = document.getElementById('mc-question-area');
+  var optionsHtml = '';
+  for (var i = 0; i < q.options.length; i++) {
+    var o = q.options[i];
+    optionsHtml += '<button class="mc-option-btn" onclick="mcSelectOption(\'' + q.id + '\', \'' + o.value + '\')">' +
+      '<span class="mc-icon">' + o.icon + '</span>' +
+      '<span>' + o.text + '</span>' +
+      '</button>';
+  }
+  area.innerHTML = '<div class="mc-question-card">' +
+    '<h2>' + q.title + '</h2>' +
+    '<p class="mc-q-sub">' + q.sub + '</p>' +
+    '<div class="mc-options">' + optionsHtml + '</div>' +
+    '</div>';
+}
+
+function mcSelectOption(qId, value) {
+  mcAnswers[qId] = value;
+  mcCurrentQ++;
+  if (mcCurrentQ < MC_QUESTIONS.length) {
+    mcRenderQuestion();
+  } else {
+    mcShowLoading();
+  }
+}
+
+function mcShowLoading() {
+  mcShowScreen('loading');
+  setTimeout(function() {
+    var resultType = mcCalculateResult();
+    mcRenderResult(resultType);
+    mcShowScreen('result');
+  }, 2200);
+}
+
+function mcCalculateResult() {
+  var concern = mcAnswers.concern;
+  var experience = mcAnswers.experience;
+  var budget = mcAnswers.budget;
+  var risk = mcAnswers.risk;
+  var priority = mcAnswers.priority;
+
+  if (concern === 'protect') return 'insurance_guard';
+  if (concern === 'earn') {
+    if (risk === 'high' || experience === 'active') return 'active_trader';
+    return 'fx_starter';
+  }
+  if (concern === 'save') {
+    if (experience === 'active' || risk === 'mid') return 'balanced_planner';
+    return 'card_optimizer';
+  }
+  // concern === 'grow'
+  if (risk === 'high' && (experience === 'active' || experience === 'beginner')) return 'active_trader';
+  if (risk === 'safe' || experience === 'none') return 'nisa_start';
+  if (budget === 'large' && (risk === 'mid' || risk === 'high')) return 'active_trader';
+  if (priority === 'cost' || priority === 'easy') return 'balanced_planner';
+  if (experience === 'saving' || experience === 'beginner') return 'nisa_start';
+  return 'balanced_planner';
+}
+
+function mcRenderResult(typeKey) {
+  var r = MC_RESULTS[typeKey];
+  var area = document.getElementById('mc-result-area');
+
+  var scoresHtml = '';
+  for (var label in r.scores) {
+    var data = r.scores[label];
+    scoresHtml += '<div class="mc-score-item">' +
+      '<span class="mc-score-label">' + label + '</span>' +
+      '<div class="mc-score-track">' +
+      '<div class="mc-score-value" style="width: 0%; background: ' + data.color + ';" data-target="' + data.pct + '"></div>' +
+      '</div></div>';
+  }
+
+  var recommendsHtml = '';
+  for (var i = 0; i < r.recommends.length; i++) {
+    var rec = r.recommends[i];
+    recommendsHtml += '<div class="mc-recommend-item">' +
+      '<div class="mc-rec-category">' + rec.category + '</div>' +
+      '<h5>' + rec.title + '</h5>' +
+      '<p>' + rec.desc + '</p>' +
+      '<a href="' + rec.url + '" class="mc-btn-cta" target="_blank" rel="noopener">' +
+      rec.cta + ' &#10132;</a></div>';
+  }
+
+  area.innerHTML = '<div class="mc-result-header">' +
+    '<p class="mc-label">あなたの診断結果</p>' +
+    '<h2>&#127881; 診断完了！</h2></div>' +
+
+    '<div class="mc-result-card">' +
+    '<span class="mc-type-badge"><span class="mc-type-icon">' + r.icon + '</span>' + r.badge + '</span>' +
+    '<h3>' + r.title + '</h3>' +
+    '<p class="mc-subtitle">' + r.subtitle + '</p>' +
+    '<p class="mc-desc">' + r.desc + '</p>' +
+    '<div class="mc-score-section">' +
+    '<div class="mc-score-title">&#128202; あなたのマネープロフィール</div>' +
+    '<div class="mc-score-bars">' + scoresHtml + '</div></div></div>' +
+
+    '<div class="mc-result-card mc-recommend-section">' +
+    '<h4>&#127942; あなたにおすすめの記事</h4>' +
+    recommendsHtml + '</div>' +
+
+    '<div class="mc-share-section">' +
+    '<p>&#128227; 診断結果をシェアしよう</p>' +
+    '<div class="mc-share-btns">' +
+    '<button class="mc-share-btn mc-x" onclick="mcShareX()" title="Xでシェア">&#120143;</button>' +
+    '<button class="mc-share-btn mc-line" onclick="mcShareLine()" title="LINEでシェア">L</button>' +
+    '<button class="mc-share-btn mc-copy" onclick="mcCopyResult()" title="コピー">&#128203;</button>' +
+    '</div></div>' +
+
+    '<button class="mc-btn-restart" onclick="mcStartDiagnosis()">&#8635; もう一度診断する</button>';
+
+  // Animate score bars
+  setTimeout(function() {
+    var bars = document.querySelectorAll('#mc-shindan .mc-score-value');
+    for (var j = 0; j < bars.length; j++) {
+      bars[j].style.width = bars[j].dataset.target + '%';
+    }
+  }, 300);
+}
+
+// ===== SHARE FUNCTIONS =====
+function mcShareX() {
+  var text = encodeURIComponent('マネーコンパスの「お金のお悩み診断」をやってみた！あなたも自分に合った資産形成プランを見つけよう\n');
+  var url = encodeURIComponent('https://money-compass.net/shindan/');
+  window.open('https://x.com/intent/tweet?text=' + text + '&url=' + url, '_blank');
+}
+
+function mcShareLine() {
+  var text = encodeURIComponent('マネーコンパスの「お金のお悩み診断」やってみて！\nhttps://money-compass.net/shindan/');
+  window.open('https://social-plugins.line.me/lineit/share?url=' + text, '_blank');
+}
+
+function mcCopyResult() {
+  var text = '自分に合ったマネー戦略がわかる無料診断！\nhttps://money-compass.net/shindan/';
+  navigator.clipboard.writeText(text).then(function() {
+    mcShowToast('リンクをコピーしました！');
+  });
+}
+
+function mcShowToast(msg) {
+  var toast = document.getElementById('mc-toast');
+  toast.textContent = msg;
+  toast.classList.add('mc-show');
+  setTimeout(function() { toast.classList.remove('mc-show'); }, 2500);
+}
+</script>
+
+</body>
+</html>
